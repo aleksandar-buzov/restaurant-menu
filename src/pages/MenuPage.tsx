@@ -8,10 +8,13 @@ import groupItemsByCategory from "@/features/menu/utils/groupItemsByCategory"
 import filterMenuItems from "@/features/menu/utils/filterMenuItems"
 import useDebounce from "@/hooks/useDebounce"
 import { DEFAULT_FILTERS, type MenuFilterState } from "@/features/menu/types"
-import { categories, menuItems } from "@/data/menu"
+import { useCategories } from "@/api/categories"
+import { useMenuItems } from "@/api/menuItems"
 
 const MenuPage = () => {
   const { t, i18n } = useTranslation()
+  const categories = useCategories()
+  const menuItems = useMenuItems()
   const [filters, setFilters] = useState<MenuFilterState>(DEFAULT_FILTERS)
   const [searchField, setSearchField] = useState("")
   const debouncedSearch = useDebounce(searchField)

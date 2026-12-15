@@ -1,7 +1,9 @@
 import { Link, useParams } from "react-router"
 import { useTranslation } from "react-i18next"
 import useContentTranslation from "@/hooks/useContentTranslation"
-import { categories, menuItems, allergens } from "@/data/menu"
+import { useAllergens } from "@/api/allergens"
+import { useCategories } from "@/api/categories"
+import { useMenuItem } from "@/api/menuItems"
 import formatPrice from "@/utils/formatPrice"
 import NotFoundPage from "@/pages/NotFoundPage"
 
@@ -9,15 +11,17 @@ const MenuItemPage = () => {
   const { t, i18n } = useTranslation()
   const translate = useContentTranslation()
   const id = Number(useParams().id)
-  const menuItem = menuItems.find((item) => item.id === id)
+  const menuItem = useMenuItem(id)
+  const category = useCategories().find(
+    (item) => item.id === menuItem?.categoryId,
+  )
+  const allergensList = useAllergens().filter((allergen) =>
+    menuItem?.allergenIds.includes(allergen.id),
+  )
 
   if (!menuItem) return <NotFoundPage />
 
-  const category = categories.find((item) => item.id === menuItem.categoryId)
   const { name, description } = translate(menuItem.translations)
-  const allergensList = allergens.filter((allergen) =>
-    menuItem.allergenIds.includes(allergen.id),
-  )
 
   return (
     <main className="mx-auto max-w-3xl bg-white lg:my-8 lg:overflow-hidden lg:rounded-2xl">
