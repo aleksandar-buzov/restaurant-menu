@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next"
+import useContentTranslation from "@/hooks/useContentTranslation"
 import type { Category } from "@/types/menu"
 
 interface CategoryTabsProps {
@@ -7,6 +8,7 @@ interface CategoryTabsProps {
 
 const CategoryTabs = ({ categories }: CategoryTabsProps) => {
   const { t } = useTranslation()
+  const translate = useContentTranslation()
 
   return (
     <div className="mx-auto max-w-6xl px-5 pt-5 lg:px-6 lg:pt-8">
@@ -19,7 +21,7 @@ const CategoryTabs = ({ categories }: CategoryTabsProps) => {
                   className="inline-flex items-center rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-medium whitespace-nowrap text-stone-700 transition-colors hover:border-emerald-700 hover:text-emerald-800 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:outline-none"
                   href={`#category-${category.id}`}
                 >
-                  {category.name}
+                  {translate(category.translations).name}
                 </a>
               </li>
             )

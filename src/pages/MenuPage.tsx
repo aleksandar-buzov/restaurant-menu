@@ -11,7 +11,7 @@ import { DEFAULT_FILTERS, type MenuFilterState } from "@/features/menu/types"
 import { categories, menuItems } from "@/data/menu"
 
 const MenuPage = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [filters, setFilters] = useState<MenuFilterState>(DEFAULT_FILTERS)
   const [searchField, setSearchField] = useState("")
   const debouncedSearch = useDebounce(searchField)
@@ -30,7 +30,12 @@ const MenuPage = () => {
     setSearchField("")
   }
 
-  const filteredMenuItems = filterMenuItems(menuItems, filters, search)
+  const filteredMenuItems = filterMenuItems(
+    menuItems,
+    filters,
+    search,
+    i18n.resolvedLanguage,
+  )
 
   const groups = groupItemsByCategory(categories, filteredMenuItems)
   const filteredCategories = [...groups].map((item) => item.category)

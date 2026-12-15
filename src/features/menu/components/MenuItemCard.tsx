@@ -2,6 +2,7 @@ import type { MenuItem } from "@/types/menu"
 import formatPrice from "@/utils/formatPrice"
 import { Link } from "react-router"
 import { useTranslation } from "react-i18next"
+import useContentTranslation from "@/hooks/useContentTranslation"
 
 interface MenuItemCardProps {
   menuItem: MenuItem
@@ -9,13 +10,15 @@ interface MenuItemCardProps {
 
 const MenuItemCard = ({ menuItem }: MenuItemCardProps) => {
   const { t, i18n } = useTranslation()
+  const translate = useContentTranslation()
+  const { name, description } = translate(menuItem.translations)
 
   return (
     <article className="relative flex gap-4 rounded-2xl bg-white p-3 shadow-sm lg:p-4">
       {menuItem.imageUrl ? (
         <img
           src={menuItem.imageUrl}
-          alt={menuItem.name}
+          alt={name}
           className="size-24 shrink-0 rounded-xl object-cover lg:size-30"
         />
       ) : (
@@ -31,11 +34,11 @@ const MenuItemCard = ({ menuItem }: MenuItemCardProps) => {
             to={`/menu/${menuItem.id}`}
             className="after:absolute after:inset-0"
           >
-            {menuItem.name}
+            {name}
           </Link>
         </h3>
         <p className="line-clamp-2 text-sm leading-relaxed text-stone-600">
-          {menuItem.description}
+          {description}
         </p>
 
         <div className="mt-auto flex items-center justify-between gap-2">

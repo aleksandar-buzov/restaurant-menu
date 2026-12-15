@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next"
+import useContentTranslation from "@/hooks/useContentTranslation"
 import type { Category, MenuItem } from "@/types/menu"
 import MenuItemCard from "@/features/menu/components/MenuItemCard"
 
@@ -9,6 +10,7 @@ interface CategorySectionProps {
 
 const CategorySection = ({ category, menuItems }: CategorySectionProps) => {
   const { t } = useTranslation()
+  const translate = useContentTranslation()
 
   return (
     <section
@@ -17,7 +19,7 @@ const CategorySection = ({ category, menuItems }: CategorySectionProps) => {
     >
       <div className="flex items-baseline justify-between border-b border-stone-300 pb-2">
         <h2 className="font-serif text-2xl font-semibold lg:text-3xl">
-          {category.name}
+          {translate(category.translations).name}
         </h2>
         <p className="text-sm text-stone-600">
           {t("menu.itemCount", { count: menuItems.length })}

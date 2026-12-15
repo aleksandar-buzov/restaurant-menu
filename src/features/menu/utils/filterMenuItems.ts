@@ -1,5 +1,6 @@
 import type { MenuItem } from "@/types/menu"
 import type { MenuFilterState } from "@/features/menu/types"
+import getTranslation from "@/utils/getTranslation"
 
 const GLUTEN_ALLERGEN_ID = 1
 
@@ -7,6 +8,7 @@ const filterMenuItems = (
   menuItems: MenuItem[],
   filters: MenuFilterState,
   searchField: string,
+  locale?: string,
 ): MenuItem[] => {
   let filteredItems = menuItems.filter((item) => item.isAvailable)
 
@@ -21,8 +23,8 @@ const filterMenuItems = (
   }
 
   filteredItems = filteredItems.filter((item) =>
-    item.name
-      .toLocaleLowerCase("bg")
+    getTranslation(item.translations, locale)
+      .name.toLocaleLowerCase("bg")
       .includes(searchField.toLocaleLowerCase("bg").trim()),
   )
 
