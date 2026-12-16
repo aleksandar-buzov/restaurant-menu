@@ -1,10 +1,12 @@
 import Button from "@/components/ui/Button"
+import { buttonVariants } from "@/components/ui/buttonVariants"
 import Switch from "@/components/ui/Switch"
 import type { Category, MenuItem } from "@/types/menu"
 import formatPrice from "@/utils/formatPrice"
 import { useTranslation } from "react-i18next"
 import useContentTranslation from "@/hooks/useContentTranslation"
 import { useSetMenuItemAvailability } from "@/api/menuItems"
+import { Link } from "react-router"
 
 interface MenuItemsTableProps {
   menuItems: MenuItem[]
@@ -103,10 +105,13 @@ const MenuItemsTable = ({ menuItems, categories }: MenuItemsTableProps) => {
                 </td>
                 <td className="px-4 py-3 align-middle">
                   <div className="flex gap-4">
-                    <Button variant="link" disabled>
+                    <Link
+                      to={`/admin/items/${menuItem.id}/edit`}
+                      className={buttonVariants({ variant: "link" })}
+                    >
                       {t("admin.edit")}
-                    </Button>
-                    <Button variant="link" className="text-red-700" disabled>
+                    </Link>
+                    <Button variant="link" disabled className="text-red-700">
                       {t("admin.delete")}
                     </Button>
                   </div>

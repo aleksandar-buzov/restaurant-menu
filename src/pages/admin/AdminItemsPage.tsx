@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next"
 import MenuItemsTable from "@/features/admin/components/MenuItemsTable"
-import Button from "@/components/ui/Button"
+import { buttonVariants } from "@/components/ui/buttonVariants"
 import { useMenuItems } from "@/api/menuItems"
 import { useCategories } from "@/api/categories"
+import { Link } from "react-router"
 
 const AdminItemsPage = () => {
   const { t } = useTranslation()
@@ -23,7 +24,9 @@ const AdminItemsPage = () => {
             {`${t("admin.itemCount", { count: menuItems.length })} · ${t("admin.unavailableCount", { count: unavailableCount })}`}
           </p>
         </div>
-        <Button>{t("admin.newItem")}</Button>
+        <Link to="/admin/items/new" className={buttonVariants()}>
+          {t("admin.addItem")}
+        </Link>
       </div>
       <MenuItemsTable menuItems={menuItems} categories={categories} />
     </div>
