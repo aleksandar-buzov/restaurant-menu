@@ -39,6 +39,23 @@
     "navLabel": "Админ панел",
     "items": "Ястия",
     "categories": "Категории",
-    "publicMenu": "Публично меню"
+    "publicMenu": "Публично меню",
+    "newItem": "+ Ново ястие",
+    "itemCount_one": "{{count}} ястие",
+    "itemCount_other": "{{count}} ястия",
+    "unavailableCount_one": "{{count}} изчерпано",
+    "unavailableCount_other": "{{count}} изчерпани",
+    "table": {
+      "dish": "Ястие",
+      "category": "Категория",
+      "price": "Цена",
+      "availability": "Наличност",
+      "actions": "Действия"
+    },
+    "available": "В наличност",
+    "unavailable": "Изчерпано",
+    "availabilityLabel": "Наличност: {{name}}",
+    "edit": "Редактирай",
+    "delete": "Изтрий"
   }
 }

@@ -39,6 +39,23 @@
     "navLabel": "Admin panel",
     "items": "Dishes",
     "categories": "Categories",
-    "publicMenu": "Public menu"
+    "publicMenu": "Public menu",
+    "newItem": "+ New dish",
+    "itemCount_one": "{{count}} dish",
+    "itemCount_other": "{{count}} dishes",
+    "unavailableCount_one": "{{count}} unavailable",
+    "unavailableCount_other": "{{count}} unavailable",
+    "table": {
+      "dish": "Dish",
+      "category": "Category",
+      "price": "Price",
+      "availability": "Availability",
+      "actions": "Actions"
+    },
+    "available": "Available",
+    "unavailable": "Unavailable",
+    "availabilityLabel": "Availability: {{name}}",
+    "edit": "Edit",
+    "delete": "Delete"
   }
 }
