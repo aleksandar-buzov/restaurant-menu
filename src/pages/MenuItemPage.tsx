@@ -11,11 +11,11 @@ const MenuItemPage = () => {
   const { t, i18n } = useTranslation()
   const translate = useContentTranslation()
   const id = Number(useParams().id)
-  const menuItem = useMenuItem(id)
-  const category = useCategories().find(
-    (item) => item.id === menuItem?.categoryId,
-  )
-  const allergensList = useAllergens().filter((allergen) =>
+  const { data: categories } = useCategories()
+  const { data: allergens } = useAllergens()
+  const { data: menuItem } = useMenuItem(id)
+  const category = categories.find((item) => item.id === menuItem?.categoryId)
+  const allergensList = allergens.filter((allergen) =>
     menuItem?.allergenIds.includes(allergen.id),
   )
 

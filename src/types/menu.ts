@@ -35,3 +35,8 @@ export interface MenuItem {
   allergenIds: number[]
   translations: MenuItemTranslation[]
 }
+
+export interface MenuItemAvailabilityUpdate {
+  id: number
+  isAvailable: boolean
+}

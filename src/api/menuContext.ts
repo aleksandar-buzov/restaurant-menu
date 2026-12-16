@@ -1,10 +1,16 @@
-import type { Allergen, Category, MenuItem } from "@/types/menu"
+import type {
+  Allergen,
+  Category,
+  MenuItem,
+  MenuItemAvailabilityUpdate,
+} from "@/types/menu"
 import { createContext, useContext } from "react"
 
 interface MenuContextValue {
   allergens: Allergen[]
   categories: Category[]
   menuItems: MenuItem[]
+  setMenuItemAvailability: (update: MenuItemAvailabilityUpdate) => void
 }
 
 const MenuContext = createContext<MenuContextValue | null>(null)

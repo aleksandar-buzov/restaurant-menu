@@ -13,8 +13,8 @@ import { useMenuItems } from "@/api/menuItems"
 
 const MenuPage = () => {
   const { t, i18n } = useTranslation()
-  const categories = useCategories()
-  const menuItems = useMenuItems()
+  const { data: categories } = useCategories()
+  const { data: menuItems } = useMenuItems()
   const [filters, setFilters] = useState<MenuFilterState>(DEFAULT_FILTERS)
   const [searchField, setSearchField] = useState("")
   const debouncedSearch = useDebounce(searchField)
