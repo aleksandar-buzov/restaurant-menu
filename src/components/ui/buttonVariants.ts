@@ -9,13 +9,17 @@ export const buttonVariants = cva(
         secondary:
           "border border-stone-300 bg-white text-stone-700 hover:bg-stone-50",
         danger: "bg-red-700 text-white hover:bg-red-800",
-        link: "h-auto px-0 underline-offset-4 hover:underline text-emerald-800",
+        link: "text-emerald-800 underline-offset-4 hover:underline",
+        linkDanger: "text-red-700 underline-offset-4 hover:underline",
       },
       size: {
         sm: "h-9 px-3 text-sm",
         md: "h-11 px-5 text-sm",
       },
     },
+    compoundVariants: [
+      { variant: ["link", "linkDanger"], class: "h-auto px-0" },
+    ],
     defaultVariants: { variant: "primary", size: "md" },
   },
 )

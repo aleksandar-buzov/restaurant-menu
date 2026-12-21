@@ -1,7 +1,7 @@
 {
   "common": {
-    "pageTitle": "Bistro Lipa · Menu",
-    "restaurantName": "Bistro Lipa",
+    "pageTitle": "Bat Sashi · Menu",
+    "restaurantName": "Bat Sashi",
     "vegetarian": "Vegetarian",
     "backToMenu": "Back to the menu",
     "switchLanguage": "Превключи на български"
@@ -59,6 +59,31 @@
     "unavailable": "Unavailable",
     "availabilityLabel": "Availability: {{name}}",
     "edit": "Edit",
-    "delete": "Delete"
+    "delete": "Delete",
+    "form": {
+      "requiredHint": "Fields marked with * are required.",
+      "translationsHint": "The name is required in both Bulgarian and English.",
+      "languageTabs": "Content language",
+      "name": "Name",
+      "description": "Description",
+      "category": "Category",
+      "selectCategory": "Select a category",
+      "price": "Price (€)",
+      "allergens": "Allergens",
+      "vegetarian": "Vegetarian",
+      "available": "Available",
+      "imageUrl": "Image (URL)",
+      "imageUrlHint": "Optional. File upload comes with the backend.",
+      "cancel": "Cancel",
+      "save": "Save",
+      "errors": {
+        "nameRequired": "Enter a name.",
+        "translationsRequired": "The name must be filled in both Bulgarian and English.",
+        "categoryRequired": "Select a category.",
+        "priceRequired": "Enter a price.",
+        "pricePositive": "The price must be a positive number.",
+        "imageUrlInvalid": "Enter a valid address (https://…)."
+      }
+    }
   }
 }

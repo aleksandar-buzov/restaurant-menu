@@ -1,7 +1,7 @@
 {
   "common": {
-    "pageTitle": "Бистро Липа · Меню",
-    "restaurantName": "Бистро Липа",
+    "pageTitle": "Бат Саши · Меню",
+    "restaurantName": "Бат Саши",
     "vegetarian": "Вегетарианско",
     "backToMenu": "Към менюто",
     "switchLanguage": "Switch to English"
@@ -59,6 +59,31 @@
     "unavailable": "Изчерпано",
     "availabilityLabel": "Наличност: {{name}}",
     "edit": "Редактирай",
-    "delete": "Изтрий"
+    "delete": "Изтрий",
+    "form": {
+      "requiredHint": "Полетата със * са задължителни.",
+      "translationsHint": "Името е задължително на български и на английски.",
+      "languageTabs": "Език на съдържанието",
+      "name": "Име",
+      "description": "Описание",
+      "category": "Категория",
+      "selectCategory": "Избери категория",
+      "price": "Цена (€)",
+      "allergens": "Алергени",
+      "vegetarian": "Вегетарианско",
+      "available": "В наличност",
+      "imageUrl": "Снимка (URL)",
+      "imageUrlHint": "По желание. Качването на файл идва с бекенда.",
+      "cancel": "Отказ",
+      "save": "Запази",
+      "errors": {
+        "nameRequired": "Въведи име.",
+        "translationsRequired": "Името трябва да е попълнено на български и на английски.",
+        "categoryRequired": "Избери категория.",
+        "priceRequired": "Въведи цена.",
+        "pricePositive": "Цената трябва да е положително число.",
+        "imageUrlInvalid": "Въведи валиден адрес (https://…)."
+      }
+    }
   }
 }
