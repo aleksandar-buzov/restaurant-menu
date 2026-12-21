@@ -16,12 +16,16 @@ import Checkbox from "@/components/ui/Checkbox"
 import { Link } from "react-router"
 import { buttonVariants } from "@/components/ui/buttonVariants"
 import cn from "@/utils/cn"
+import { useCategories } from "@/api/categories"
+import Switch from "@/components/ui/Switch"
+
+const LANGUAGE_NAMES = { bg: "Български", en: "English" } as const
 
 const MenuItemForm = () => {
-  const LANGUAGE_NAMES = { bg: "Български", en: "English" } as const
   const { t } = useTranslation()
   const translate = useContentTranslation()
   const { data: allergens } = useAllergens()
+  const { data: categories } = useCategories()
   const [activeIndex, setActiveIndex] = useState(0)
   const {
     register,
@@ -36,7 +40,7 @@ const MenuItemForm = () => {
         { locale: "en", name: "", description: "" },
       ],
       categoryId: undefined,
-      price: 0,
+      price: undefined,
       allergenIds: [],
       isVegetarian: false,
       isAvailable: true,
@@ -47,6 +51,7 @@ const MenuItemForm = () => {
     control,
     name: "translations",
   })
+  const activeLocale = fields[activeIndex].locale
 
   return (
     <form
@@ -66,29 +71,37 @@ const MenuItemForm = () => {
                 selected={index === activeIndex}
                 onClick={() => setActiveIndex(index)}
               >
-                {LANGUAGE_NAMES[field.locale]}
+                {LANGUAGE_NAMES[field.locale]} <span aria-hidden="true">*</span>
               </Tab>
             )
           })}
         </div>
 
         <FormField
-          label={t("admin.form.name")}
+          label={`${t("admin.form.name")} (${LANGUAGE_NAMES[activeLocale]})`}
           htmlFor="name"
           required
           error={t(errors?.translations?.[activeIndex]?.name?.message ?? "")}
         >
           <Input
-            {...register(`translations.${activeIndex}.name`)}
             id="name"
-          ></Input>
+            key={fields[activeIndex].id}
+            {...register(`translations.${activeIndex}.name`)}
+            aria-required
+            aria-describedby="name-error"
+            aria-invalid={!!errors.translations?.[activeIndex]?.name}
+          />
         </FormField>
 
-        <FormField label={t("admin.form.description")} htmlFor="description">
+        <FormField
+          label={`${t("admin.form.description")} (${LANGUAGE_NAMES[activeLocale]})`}
+          htmlFor="description"
+        >
           <Textarea
             id="description"
+            key={fields[activeIndex].id}
             {...register(`translations.${activeIndex}.description`)}
-          ></Textarea>
+          />
         </FormField>
 
         <p className="text-sm text-stone-500">
@@ -97,8 +110,30 @@ const MenuItemForm = () => {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField label={t("admin.form.category")} htmlFor="category" required>
-          <Select name="category" id="category"></Select>
+        <FormField
+          label={t("admin.form.category")}
+          htmlFor="category"
+          required
+          error={t(errors?.categoryId?.message ?? "")}
+        >
+          <Select
+            id="category"
+            {...register("categoryId", {
+              setValueAs: (value) => (value === "" ? undefined : Number(value)),
+            })}
+            aria-required
+            aria-describedby="category-error"
+            aria-invalid={!!errors.categoryId}
+          >
+            <option value="">{t("admin.form.selectCategory")}</option>
+            {categories.map((category) => {
+              return (
+                <option key={category.id} value={category.id}>
+                  {translate(category.translations).name}
+                </option>
+              )
+            })}
+          </Select>
         </FormField>
 
         <FormField
@@ -107,7 +142,17 @@ const MenuItemForm = () => {
           required
           error={t(errors?.price?.message ?? "")}
         >
-          <Input id="price" aria-describedby="price-error"></Input>
+          <Input
+            id="price"
+            type="number"
+            step="any"
+            {...register("price", {
+              setValueAs: (value) => (value === "" ? undefined : Number(value)),
+            })}
+            aria-required
+            aria-describedby="price-error"
+            aria-invalid={!!errors.price}
+          />
         </FormField>
       </div>
 
@@ -130,21 +175,33 @@ const MenuItemForm = () => {
           })}
         </div>
       </fieldset>
-      <div></div>
+      <div className="flex flex-wrap gap-6">
+        <label className="flex items-center gap-2 text-sm">
+          <Checkbox />
+          {t("admin.form.vegetarian")}
+        </label>
+        <div className="flex items-center gap-2 text-sm">
+          <Switch checked={true} aria-labelledby="available-label" />
+          <span id="available-label">{t("admin.form.available")}</span>
+        </div>
+      </div>
 
       <FormField
         label={t("admin.form.imageUrl")}
         htmlFor="image-url"
         hint={t("admin.form.imageUrlHint")}
+        error={t(errors?.imageUrl?.message ?? "")}
       >
         <Input
           id="image-url"
           {...register("imageUrl")}
           placeholder="https://..."
-        ></Input>
+          aria-describedby="image-url-error"
+          aria-invalid={!!errors.imageUrl}
+        />
       </FormField>
 
-      <div className="flex justify-end gap-3 border-t border-stone-100 border-stone-200 pt-4">
+      <div className="flex justify-end gap-3 border-t border-stone-200 pt-4">
         <Link
           to={"/admin/items"}
           className={cn(buttonVariants({ variant: "secondary" }))}

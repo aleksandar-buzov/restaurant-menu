@@ -62,7 +62,7 @@
     "delete": "Delete",
     "form": {
       "requiredHint": "Fields marked with * are required.",
-      "translationsHint": "The name is required in both Bulgarian and English.",
+      "translationsHint": "Fill in the name in both languages. Switch between „Български“ and „English“ using the tabs above.",
       "languageTabs": "Content language",
       "name": "Name",
       "description": "Description",

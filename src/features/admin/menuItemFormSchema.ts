@@ -11,8 +11,9 @@ export const menuItemFormSchema = z.object({
     )
     .refine(
       (translations) =>
-        translations.some((translation) => translation.locale === "bg"),
-      { message: "admin.form.errors.bgRequired" },
+        translations.some((translation) => translation.locale === "bg") &&
+        translations.some((translation) => translation.locale === "en"),
+      { message: "admin.form.errors.translationsRequired" },
     ),
   categoryId: z.number({ error: "admin.form.errors.categoryRequired" }),
   price: z
