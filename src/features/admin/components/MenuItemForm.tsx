@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { menuItemFormSchema } from "@/features/admin/menuItemFormSchema"
-import { useFieldArray, useForm } from "react-hook-form"
+import { Controller, useFieldArray, useForm } from "react-hook-form"
 import type { MenuItemFormValues } from "@/features/admin/menuItemFormSchema"
 import { useTranslation } from "react-i18next"
 import { useState } from "react"
@@ -168,7 +168,7 @@ const MenuItemForm = () => {
                 key={allergen.id}
                 className="flex items-center gap-2 text-sm"
               >
-                <Checkbox value={allergen.id} />
+                <Checkbox value={allergen.id} {...register("allergenIds")} />
                 {translate(allergen.translations).name}
               </label>
             )
@@ -177,11 +177,21 @@ const MenuItemForm = () => {
       </fieldset>
       <div className="flex flex-wrap gap-6">
         <label className="flex items-center gap-2 text-sm">
-          <Checkbox />
+          <Checkbox {...register("isVegetarian")} />
           {t("admin.form.vegetarian")}
         </label>
         <div className="flex items-center gap-2 text-sm">
-          <Switch checked={true} aria-labelledby="available-label" />
+          <Controller
+            control={control}
+            name="isAvailable"
+            render={({ field }) => (
+              <Switch
+                checked={field.value}
+                onClick={() => field.onChange(!field.value)}
+                aria-labelledby="available-label"
+              />
+            )}
+          />
           <span id="available-label">{t("admin.form.available")}</span>
         </div>
       </div>

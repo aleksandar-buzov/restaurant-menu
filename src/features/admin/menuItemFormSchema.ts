@@ -19,7 +19,7 @@ export const menuItemFormSchema = z.object({
   price: z
     .number({ error: "admin.form.errors.priceRequired" })
     .positive("admin.form.errors.pricePositive"),
-  allergenIds: z.array(z.number()),
+  allergenIds: z.array(z.string()),
   isVegetarian: z.boolean(),
   isAvailable: z.boolean(),
   imageUrl: z.union([
